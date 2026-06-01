@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Please More — Dark Denim, Everyday Wear</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --indigo:    #1B2A4A;
+  --indigo-dk: #111D33;
+  --indigo-md: #2C3E5A;
+  --burgundy:  #8B1A1A;
+  --choco:     #5C3D2E;
+  --cream:     #F2EDE6;
+  --warm:      #EDE8DF;
+  --butter:    #E8C96B;
+  --serif:     'Cormorant Garamond', serif;
+  --sans:      'Jost', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--indigo); font-family: var(--sans); font-weight: 300; overflow-x: hidden; cursor: none; }
+
+/* CURSOR */
+.cursor { position: fixed; width: 8px; height: 8px; background: var(--burgundy); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .3s, height .3s; }
+.cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid rgba(139,26,26,.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .15s ease-out; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; transition: background .4s, padding .4s; }
+nav.scrolled { background: rgba(27,42,74,.96); backdrop-filter: blur(12px); padding: 14px 48px; }
+
+/* CSS LOGO */
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--cream); line-height: 1; letter-spacing: -.01em; }
+.logo-wordmark { font-family: var(--sans); font-size: 8px; letter-spacing: .35em; text-transform: uppercase; color: rgba(242,237,230,.45); font-weight: 200; }
+
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-family: var(--sans); font-size: 11px; font-weight: 300; letter-spacing: .25em; text-transform: uppercase; color: rgba(242,237,230,.65); text-decoration: none; transition: color .3s; }
+.nav-links a:hover { color: var(--cream); }
+.nav-cta { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: .25em; text-transform: uppercase; color: var(--indigo); background: var(--butter); padding: 9px 22px; text-decoration: none; transition: background .3s, transform .2s; }
+.nav-cta:hover { background: var(--cream); transform: translateY(-1px); }
+
+/* HERO */
+.hero { position: relative; height: 100vh; min-height: 700px; background: var(--indigo-dk); display: flex; align-items: flex-end; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"); opacity: .35; pointer-events: none; z-index: 1; }
+.hero-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: var(--serif); font-size: clamp(120px,20vw,260px); font-weight: 600; color: rgba(255,255,255,.025); white-space: nowrap; pointer-events: none; z-index: 0; }
+.hero-content { position: relative; z-index: 2; padding: 0 48px 72px; width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: flex-end; gap: 48px; }
+.hero-logo { margin-bottom: 28px; opacity: 0; animation: fadeUp .8s .1s forwards; }
+.hero-logo-box { display: inline-flex; flex-direction: column; align-items: center; background: var(--indigo); padding: 14px 20px 12px; border: 1px solid rgba(242,237,230,.08); }
+.hero-logo-pm { font-family: var(--serif); font-size: 42px; font-weight: 400; color: var(--cream); line-height: 1; letter-spacing: -.01em; }
+.hero-logo-name { font-family: var(--sans); font-size: 7px; letter-spacing: .35em; color: rgba(242,237,230,.45); text-transform: uppercase; font-weight: 200; margin-top: 5px; }
+.hero-eyebrow { font-family: var(--sans); font-size: 9px; font-weight: 300; letter-spacing: .45em; text-transform: uppercase; color: var(--butter); margin-bottom: 20px; opacity: 0; animation: fadeUp .8s .2s forwards; }
+.hero-title { font-family: var(--serif); font-size: clamp(52px,8vw,110px); font-weight: 300; color: var(--cream); line-height: .95; margin-bottom: 10px; opacity: 0; animation: fadeUp .9s .35s forwards; }
+.hero-title em { font-style: italic; color: rgba(242,237,230,.45); display: block; }
+.hero-subtitle { font-family: var(--serif); font-size: clamp(16px,2.5vw,24px); font-weight: 300; font-style: italic; color: rgba(242,237,230,.5); margin: 16px 0 36px; opacity: 0; animation: fadeUp .9s .5s forwards; }
+.hero-actions { display: flex; gap: 16px; align-items: center; opacity: 0; animation: fadeUp .9s .65s forwards; }
+.btn-primary { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: .25em; text-transform: uppercase; color: var(--indigo); background: var(--cream); padding: 14px 32px; text-decoration: none; transition: background .3s, transform .2s; }
+.btn-primary:hover { background: var(--butter); transform: translateY(-2px); }
+.btn-ghost { font-family: var(--sans); font-size: 11px; font-weight: 300; letter-spacing: .25em; text-transform: uppercase; color: rgba(242,237,230,.5); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: color .3s; }
+.btn-ghost::after { content: '→'; transition: transform .3s; }
+.btn-ghost:hover { color: var(--cream); }
+.btn-ghost:hover::after { transform: translateX(4px); }
+.hero-right { text-align: right; opacity: 0; animation: fadeUp .9s .8s forwards; }
+.hero-scroll { writing-mode: vertical-rl; font-family: var(--sans); font-size: 9px; letter-spacing: .35em; text-transform: uppercase; color: rgba(242,237,230,.3); display: flex; align-items: center; gap: 14px; }
+.hero-scroll::before { content: ''; width: 1px; height: 48px; background: rgba(242,237,230,.2); animation: scrollLine 2s 1.5s ease-in-out infinite; }
+.hero-monogram { font-family: var(--serif); font-size: 11px; letter-spacing: .35em; color: rgba(242,237,230,.2); margin-bottom: 24px; }
+
+/* MARQUEE */
+.marquee-wrap { background: var(--burgundy); padding: 14px 0; overflow: hidden; }
+.marquee-track { display: flex; animation: marquee 18s linear infinite; white-space: nowrap; }
+.marquee-item { font-family: var(--serif); font-size: 15px; font-weight: 400; font-style: italic; color: rgba(242,237,230,.85); padding: 0 40px; flex-shrink: 0; }
+.marquee-dot { color: var(--butter); font-style: normal; }
+
+/* MANIFESTO */
+.manifesto { padding: 120px 48px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: center; background: var(--cream); }
+.manifesto-label { font-family: var(--sans); font-size: 9px; letter-spacing: .4em; text-transform: uppercase; color: var(--choco); opacity: .6; margin-bottom: 28px; }
+.manifesto-title { font-family: var(--serif); font-size: clamp(36px,5vw,64px); font-weight: 300; color: var(--indigo); line-height: 1.1; }
+.manifesto-title em { font-style: italic; color: var(--burgundy); }
+.manifesto-body { font-family: var(--serif); font-size: 20px; font-weight: 300; color: #555; line-height: 1.85; margin-bottom: 32px; }
+.manifesto-body strong { font-weight: 500; color: var(--indigo); }
+.manifesto-sig { font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--burgundy); opacity: .75; }
+
+/* PRODUCTS */
+.products { background: var(--indigo); padding: 100px 48px; }
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+.section-label-light { font-family: var(--sans); font-size: 9px; letter-spacing: .4em; text-transform: uppercase; color: rgba(242,237,230,.35); margin-bottom: 12px; }
+.section-title-light { font-family: var(--serif); font-size: clamp(32px,4vw,52px); font-weight: 300; color: var(--cream); line-height: 1.1; }
+.section-title-light em { font-style: italic; color: rgba(242,237,230,.4); }
+.see-all { font-family: var(--sans); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: rgba(242,237,230,.35); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color .3s; }
+.see-all:hover { color: var(--cream); }
+.see-all::after { content: '→'; transition: transform .3s; }
+.see-all:hover::after { transform: translateX(4px); }
+.product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.product-card { position: relative; overflow: hidden; }
+.product-img { width: 100%; aspect-ratio: 3/4; background: var(--indigo-md); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.product-img::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,.015) 20px,rgba(255,255,255,.015) 21px); }
+.product-pm { font-family: var(--serif); font-size: 52px; font-weight: 400; color: rgba(242,237,230,.15); line-height: 1; }
+.product-ph { font-family: var(--sans); font-size: 9px; letter-spacing: .2em; color: rgba(242,237,230,.15); text-transform: uppercase; margin-top: 8px; }
+.product-overlay { position: absolute; inset: 0; background: rgba(17,29,51,.6); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .4s; }
+.product-card:hover .product-overlay { opacity: 1; }
+.product-overlay a { font-family: var(--sans); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--indigo); background: var(--cream); padding: 12px 28px; text-decoration: none; transform: translateY(12px); transition: transform .4s, background .3s; }
+.product-card:hover .product-overlay a { transform: translateY(0); }
+.product-overlay a:hover { background: var(--butter); }
+.product-info { padding: 18px 0 28px; background: var(--indigo); }
+.product-name { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--cream); margin-bottom: 4px; }
+.product-detail { font-family: var(--sans); font-size: 10px; letter-spacing: .15em; color: rgba(242,237,230,.3); text-transform: uppercase; margin-bottom: 10px; }
+.product-price { font-family: var(--serif); font-size: 18px; font-weight: 300; color: var(--butter); }
+
+/* VALUES */
+.values { background: var(--warm); padding: 100px 48px; }
+.values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 48px; margin-top: 56px; }
+.value-card { border-top: .5px solid rgba(27,42,74,.15); padding-top: 28px; }
+.value-num { font-family: var(--serif); font-size: 13px; color: var(--burgundy); opacity: .5; margin-bottom: 16px; letter-spacing: .1em; }
+.value-title { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--indigo); margin-bottom: 14px; line-height: 1.2; }
+.value-body { font-family: var(--serif); font-size: 16px; font-weight: 300; color: #666; line-height: 1.8; }
+
+/* TESTIMONIAL */
+.testimonial { background: var(--indigo-dk); padding: 100px 48px; text-align: center; position: relative; overflow: hidden; }
+.testimonial::before { content: '"'; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); font-family: var(--serif); font-size: 400px; color: rgba(255,255,255,.02); line-height: 1; pointer-events: none; }
+.testimonial-quote { font-family: var(--serif); font-size: clamp(24px,4vw,44px); font-weight: 300; font-style: italic; color: var(--cream); line-height: 1.45; max-width: 760px; margin: 0 auto 28px; position: relative; z-index: 1; }
+.testimonial-author { font-family: var(--sans); font-size: 10px; letter-spacing: .35em; text-transform: uppercase; color: rgba(242,237,230,.3); }
+
+/* CTA */
+.cta-section { background: var(--cream); padding: 100px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.cta-title { font-family: var(--serif); font-size: clamp(36px,5vw,64px); font-weight: 300; color: var(--indigo); line-height: 1.1; }
+.cta-title em { font-style: italic; color: var(--burgundy); display: block; }
+.cta-body { font-family: var(--serif); font-size: 18px; font-weight: 300; color: #666; line-height: 1.8; margin-bottom: 36px; }
+.cta-channels { display: flex; flex-direction: column; gap: 14px; }
+.cta-channel { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--indigo); text-decoration: none; transition: background .3s, transform .2s; }
+.cta-channel:hover { background: var(--burgundy); transform: translateX(4px); }
+.cta-channel-icon { font-family: var(--serif); font-size: 20px; color: var(--cream); width: 28px; text-align: center; }
+.cta-channel-info { flex: 1; }
+.cta-channel-name { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); margin-bottom: 2px; }
+.cta-channel-sub { font-family: var(--sans); font-size: 10px; color: rgba(242,237,230,.4); letter-spacing: .05em; }
+.cta-channel-arrow { color: rgba(242,237,230,.3); font-size: 14px; transition: transform .3s; }
+.cta-channel:hover .cta-channel-arrow { transform: translateX(4px); color: var(--cream); }
+
+/* FOOTER */
+footer { background: var(--indigo-dk); padding: 48px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.footer-logo { display: flex; align-items: center; gap: 14px; }
+.footer-logo-box { background: var(--indigo); padding: 10px 14px 8px; display: flex; flex-direction: column; align-items: center; }
+.footer-logo-pm { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--cream); line-height: 1; }
+.footer-logo-name { font-family: var(--sans); font-size: 6px; letter-spacing: .3em; color: rgba(242,237,230,.35); text-transform: uppercase; margin-top: 4px; }
+.footer-brand { font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--cream); }
+.footer-brand span { display: block; font-size: 9px; letter-spacing: .3em; font-family: var(--sans); font-weight: 200; color: rgba(242,237,230,.3); text-transform: uppercase; margin-top: 3px; }
+.footer-center { text-align: center; font-family: var(--serif); font-size: 13px; font-style: italic; color: rgba(242,237,230,.25); }
+.footer-right { text-align: right; font-family: var(--sans); font-size: 9px; letter-spacing: .2em; color: rgba(242,237,230,.25); text-transform: uppercase; line-height: 2; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes scrollLine { 0%,100% { opacity: .2; } 50% { opacity: .7; } }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 18px 24px; } nav.scrolled { padding: 12px 24px; } .nav-links { display: none; }
+  .hero-content { padding: 0 24px 56px; grid-template-columns: 1fr; } .hero-right { display: none; }
+  .manifesto { padding: 72px 24px; grid-template-columns: 1fr; gap: 40px; }
+  .products { padding: 72px 24px; } .product-grid { grid-template-columns: 1fr 1fr; }
+  .values { padding: 72px 24px; } .values-grid { grid-template-columns: 1fr; gap: 32px; }
+  .testimonial { padding: 72px 24px; }
+  .cta-section { padding: 72px 24px; grid-template-columns: 1fr; gap: 48px; }
+  footer { padding: 32px 24px; grid-template-columns: 1fr; gap: 20px; text-align: center; } .footer-right { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div>
+      <div class="logo-mark">P/M</div>
+      <div class="logo-wordmark">Please More</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a href="https://instagram.com/pleasemore.id" target="_blank" class="nav-cta">Shop Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-text">P/M</div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-logo">
+        <div class="hero-logo-box">
+          <div class="hero-logo-pm">P/M</div>
+          <div class="hero-logo-name">Please More</div>
+        </div>
+      </div>
+      <div class="hero-eyebrow">Please More — Vol. I</div>
+      <h1 class="hero-title">Dark<br>Denim.<em>Everyday.</em></h1>
+      <p class="hero-subtitle">Modest, effortless, intentional.</p>
+      <div class="hero-actions">
+        <a href="#produk" class="btn-primary">Lihat Koleksi</a>
+        <a href="#tentang" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-monogram">@pleasemore.id</div>
+      <div class="hero-scroll">Scroll</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Dark Denim <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Everyday Wear <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Modest Fashion <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Curated Not Trendy <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Made with Intention <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Local Brand <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Dark Denim <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Everyday Wear <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Modest Fashion <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Curated Not Trendy <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Made with Intention <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Local Brand <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<section class="manifesto reveal" id="tentang">
+  <div>
+    <div class="manifesto-label">Tentang Kami</div>
+    <h2 class="manifesto-title">Bukan tentang<br>lebih banyak.<br><em>Tapi lebih baik.</em></h2>
+  </div>
+  <div>
+    <p class="manifesto-body">Please More lahir dari satu pertanyaan sederhana: <strong>kenapa susah menemukan baju yang benar-benar enak dipakai setiap hari?</strong><br><br>Bukan yang mahal. Bukan yang ramai di feed. Tapi yang materialnya terasa di kulit, potongannya jatuh dengan benar, dan bisa dipakai ke kantor pagi ini lalu ke mana saja malam nanti.</p>
+    <div class="manifesto-sig">— Please More, Indonesia</div>
+  </div>
+</section>
+
+<section class="products reveal" id="produk">
+  <div class="section-header">
+    <div>
+      <div class="section-label-light">Koleksi</div>
+      <h2 class="section-title-light">Volume I <em>— Dark Denim</em></h2>
+    </div>
+    <a href="https://instagram.com/pleasemore.id" target="_blank" class="see-all">Lihat Semua</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-pm">P/M</div>
+        <div class="product-ph">Photo Coming Soon</div>
+        <div class="product-overlay"><a href="https://instagram.com/pleasemore.id" target="_blank">Shop Now</a></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Dark Denim Wide Pants</div>
+        <div class="product-detail">Raw Indigo · 100% Cotton</div>
+        <div class="product-price">Rp —,—</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#243450;">
+        <div class="product-pm">P/M</div>
+        <div class="product-ph">Photo Coming Soon</div>
+        <div class="product-overlay"><a href="https://instagram.com/pleasemore.id" target="_blank">Shop Now</a></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Denim Chore Jacket</div>
+        <div class="product-detail">Raw Indigo · Oversize</div>
+        <div class="product-price">Rp —,—</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#1A2840;">
+        <div class="product-pm">P/M</div>
+        <div class="product-ph">Photo Coming Soon</div>
+        <div class="product-overlay"><a href="https://instagram.com/pleasemore.id" target="_blank">Shop Now</a></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Denim Shirt Dress</div>
+        <div class="product-detail">Dark Navy · Midi Length</div>
+        <div class="product-price">Rp —,—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values reveal">
+  <div class="manifesto-label" style="color:var(--choco);opacity:.6;font-family:var(--sans);font-size:9px;letter-spacing:.4em;text-transform:uppercase;">Kenapa Please More</div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-num">01</div>
+      <h3 class="value-title">Material<br>yang Nyata</h3>
+      <p class="value-body">Setiap piece dipegang langsung sebelum dijual. Berat kain, kualitas jahitan, jatuhnya di badan — semua dicek bukan hanya dilihat dari foto.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">02</div>
+      <h3 class="value-title">Dipilih,<br>bukan dikumpulkan</h3>
+      <p class="value-body">Kami tidak menjual semua yang ada. Kami memilih yang terbaik — sedikit, tapi setiap piece punya alasan untuk ada.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">03</div>
+      <h3 class="value-title">Everyday,<br>bukan hanya foto</h3>
+      <p class="value-body">Yang ada di sini adalah yang benar-benar bisa dipakai setiap hari — nyaman di kulit, bagus di foto, tahan lama di waktu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial reveal">
+  <blockquote class="testimonial-quote">"Akhirnya nemu celana denim yang jatuhnya beneran bagus dan nggak ribet dipaduin — tiap hari dipakai terus."</blockquote>
+  <div class="testimonial-author">First Customer — Jakarta</div>
+</section>
+
+<section class="cta-section reveal" id="kontak">
+  <div>
+    <h2 class="cta-title">Mulai dari<br><em>satu piece.</em></h2>
+  </div>
+  <div>
+    <p class="cta-body">Koleksi pertama Please More terbatas. Hubungi kami langsung untuk ketersediaan ukuran dan detail pemesanan.</p>
+    <div class="cta-channels">
+      <a href="https://instagram.com/pleasemore.id" target="_blank" class="cta-channel">
+        <div class="cta-channel-icon">◎</div>
+        <div class="cta-channel-info">
+          <div class="cta-channel-name">Instagram</div>
+          <div class="cta-channel-sub">@pleasemore.id</div>
+        </div>
+        <div class="cta-channel-arrow">→</div>
+      </a>
+      <a href="https://wa.me/62" target="_blank" class="cta-channel">
+        <div class="cta-channel-icon">◈</div>
+        <div class="cta-channel-info">
+          <div class="cta-channel-name">WhatsApp</div>
+          <div class="cta-channel-sub">Chat untuk order & info ukuran</div>
+        </div>
+        <div class="cta-channel-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-box">
+      <div class="footer-logo-pm">P/M</div>
+      <div class="footer-logo-name">Please More</div>
+    </div>
+    <div class="footer-brand">Please More<span>Everyday Wear</span></div>
+  </div>
+  <div class="footer-center">Wear it well.</div>
+  <div class="footer-right">Dark Denim · Everyday Wear<br>Modest Fashion · Indonesia<br>© 2025 Please More</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+  setTimeout(() => { cursorRing.style.left = e.clientX + 'px'; cursorRing.style.top = e.clientY + 'px'; }, 60);
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width = '14px'; cursor.style.height = '14px'; cursorRing.style.width = '48px'; cursorRing.style.height = '48px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width = '8px'; cursor.style.height = '8px'; cursorRing.style.width = '32px'; cursorRing.style.height = '32px'; });
+});
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: .12 });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
